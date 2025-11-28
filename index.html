@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://docs-ds.estaleiro.serpro.gov.br/govbr-ds-core/dist/core.min.css">
+    <link rel="stylesheet" href="https://cdngovbr-ds.estaleiro.serpro.gov.br/design-system/fonts/rawline/css/rawline.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.11.2/css/all.min.css">
+    <meta name="description" content="Sistema Integrado de Administração Financeira do Governo Federal - Consulta de Documento Hábil">
+    <title>SIAFI - Consultar Documento Hábil (CONDH)</title>
+    
+    <style>
+        /* Reset e Base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            /* Design System Gov.br - Cores */
+            --govbr-blue-warm-vivid-70: #1351B4;
+            --govbr-blue-warm-vivid-80: #155BCB;
+            --govbr-blue-warm-vivid-90: #0C326F;
+            --govbr-blue-warm-vivid-10: #E2E8F1;
+            --govbr-blue-warm-20: #C5D4EB;
+            --govbr-gray-2: #F8F8F8;
+            --govbr-gray-20: #CCCCCC;
+            --govbr-gray-80: #333333;
+            --govbr-pure-0: #FFFFFF;
+            --govbr-pure-100: #000000;
+            --govbr-green-cool-vivid-50: #168821;
+            --govbr-red-vivid-50: #E52207;
+            --govbr-yellow-vivid-20: #FFF5C2;
+            --govbr-focus: #FFD700;
+        }
+
+        body {
+            font-family: 'Rawline',-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            font-size: 16px;
+            line-height: 1.5;
+            color: var(--govbr-gray-80);
+            background-color: var(--govbr-gray-2);
+        }
+
+        /* Skip Link - WCAG 2.4.1 */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--govbr-focus);
+            color: var(--govbr-pure-100);
+            padding: 8px 16px;
+            text-decoration: none;
+            font-weight: 600;
+            z-index: 100;
+        }
+
+        .skip-link:focus {
+            top: 8px;
+            left: 8px;
+            outline: 4px solid var(--govbr-focus);
+        }
+
+        /* Header */
+        .header-top {
+            background-color: #071D41;
+            color: var(--govbr-pure-0);
+        }
+
+        .header-top-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 40px;
+            font-size: 14px;
+        }
+
+        .header-top a {
+            color: var(--govbr-pure-0);
+            text-decoration: none;
+        }
+
+        .header-top a:hover {
+            text-decoration: underline;
+        }
+
+        .header-top a:focus {
+            outline: 2px solid var(--govbr-focus);
+            outline-offset: 2px;
+        }
+
+        .header-main {
+            background-color: var(--govbr-blue-warm-vivid-70);
+            color: var(--govbr-pure-0);
+        }
+
+        .header-main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-circle {
+            width: 48px;
+            height: 48px;
+            background-color: var(--govbr-pure-0);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--govbr-blue-warm-vivid-70);
+        }
+
+        .system-name {
+            line-height: 1.3;
+        }
+
+        .system-name-small {
+            font-size: 12px;
+            opacity: 0.9;
+        }
+
+        .system-name-main {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .system-name-subtitle {
+            font-size: 11px;
+            opacity: 0.8;
+        }
+
+        .user-area {
+            text-align: right;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .user-info {
+            font-size: 14px;
+        }
+
+        .user-cpf {
+            font-size: 12px;
+            opacity: 0.8;
+        }
+
+        .btn-icon {
+            background: none;
+            border: none;
+            color: var(--govbr-pure-0);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+        }
+
+        .btn-icon:hover {
+            background-color: var(--govbr-blue-warm-vivid-80);
+        }
+
+        .btn-icon:focus {
+            outline: 2px solid var(--govbr-focus);
+            outline-offset: 2px;
+        }
+
+        /* Navigation */
+        .nav-main {
+            background-color: var(--govbr-blue-warm-vivid-80);
+            border-top: 1px solid var(--govbr-blue-warm-vivid-90);
+        }
+
+        .nav-main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 16px;
+        }
+
+        .nav-list {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+        }
+
+        .nav-list a {
+            display: block;
+            padding: 12px 16px;
+            color: var(--govbr-pure-0);
+            text-decoration: none;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+
+        .nav-list a:hover {
+            background-color: var(--govbr-blue-warm-vivid-90);
+        }
+
+        .nav-list a:focus {
+            outline: 2px solid var(--govbr-focus);
+            outline-offset: -2px;
+        }
+
+        /* Breadcrumb */
+        .breadcrumb {
+            background-color: var(--govbr-pure-0);
+            border-bottom: 1px solid var(--govbr-gray-20);
+        }
+
+        .breadcrumb-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 16px;
+        }
+
+        .breadcrumb-list {
+            list-style: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .breadcrumb-list a {
+            color: var(--govbr-blue-warm-vivid-70);
+            text-decoration: none;
+        }
+
+        .breadcrumb-list a:hover {
+            text-decoration: underline;
+        }
+
+        .breadcrumb-list a:focus {
+            outline: 2px solid var(--govbr-focus);
+            outline-offset: 2px;
+        }
+
+        .breadcrumb-separator {
+            color: var(--govbr-gray-20);
+        }
+
+        /* Main Content */
+        .main-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 16px;
+        }
+
+        /* Card */
+        .card {
+            background-color: var(--govbr-pure-0);
+            border: 1px solid var(--govbr-gray-20);
+            border-radius: 8px;
+            padding: 32px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Page Header */
+        .page-header {
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--govbr-gray-20);
+        }
+
+        .page-title {
+            color: var(--govbr-blue-warm-vivid-70);
+            font-size: 28px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .badge {
+            font-size: 12px;
+            background-color: var(--govbr-blue-warm-vivid-70);
+            color: var(--govbr-pure-0);
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+
+        .page-description {
+            color: var(--govbr-gray-80);
+            font-size: 16px;
+        }
+
+        /* Alert */
+        .alert {
+            padding: 16px;
+            border-left: 4px solid;
+            border-radius: 4px;
+            margin-bottom: 32px;
+            display: flex;
+            align-items: start;
+            gap: 12px;
+        }
+
+        .alert-warning {
+            background-color: var(--govbr-yellow-vivid-20);
+            border-color: #FFCD07;
+        }
+
+        .alert-success {
+            background-color: #E3F5E1;
+            border-color: var(--govbr-green-cool-vivid-50);
+            color: var(--govbr-green-cool-vivid-50);
+        }
+
+        .alert-icon {
+            flex-shrink: 0;
+            width: 20px;
+            height: 20px;
+        }
+
+        .alert-content h3 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .alert-content p {
+            font-size: 14px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Form Sections */
+        .form-section {
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            color: var(--govbr-blue-warm-vivid-70);
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid var(--govbr-blue-warm-vivid-70);
+        }
+
+        .section-description {
+            font-size: 14px;
+            color: var(--govbr-gray-80);
+            margin-bottom: 16px;
+        }
+
+        /* Form Grid */
+        .form-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .form-grid-2 {
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .form-grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        @media (max-width: 768px) {
+            .form-grid-2,
+            .form-grid-4 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Form Group */
+        .form-group {
+            width: 100%;
+        }
+
+        .form-label {
+            display: block;
+            color: var(--govbr-gray-80);
+            font-weight: 500;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .required {
+            color: var(--govbr-red-vivid-50);
+            margin-left: 4px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--govbr-gray-20);
+            border-radius: 4px;
+            font-size: 16px;
+            color: var(--govbr-gray-80);
+            background-color: var(--govbr-pure-0);
+            transition: all 0.2s;
+        }
+
+        .form-control:hover {
+            border-color: var(--govbr-blue-warm-vivid-70);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--govbr-blue-warm-vivid-70);
+            box-shadow: 0 0 0 4px var(--govbr-focus);
+        }
+
+        .form-control:disabled {
+            background-color: var(--govbr-gray-2);
+            cursor: not-allowed;
+            color: #888888;
+        }
+
+        .form-control.error {
+            border-color: var(--govbr-red-vivid-50);
+            background-color: #FFF5F5;
+        }
+
+        .helper-text {
+            font-size: 14px;
+            color: #555555;
+            margin-top: 8px;
+        }
+
+        .error-text {
+            font-size: 14px;
+            color: var(--govbr-red-vivid-50);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: 4px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+        }
+
+        .btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px var(--govbr-focus);
+        }
+
+        .btn-primary {
+            background-color: var(--govbr-blue-warm-vivid-70);
+            color: var(--govbr-pure-0);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--govbr-blue-warm-vivid-80);
+        }
+
+        .btn-primary:active {
+            background-color: var(--govbr-blue-warm-vivid-90);
+        }
+
+        .btn-secondary {
+            background-color: var(--govbr-pure-0);
+            color: var(--govbr-blue-warm-vivid-70);
+            border: 2px solid var(--govbr-blue-warm-vivid-70);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--govbr-blue-warm-vivid-10);
+        }
+
+        .btn-tertiary {
+            background-color: transparent;
+            color: var(--govbr-blue-warm-vivid-70);
+        }
+
+        .btn-tertiary:hover {
+            background-color: var(--govbr-blue-warm-vivid-10);
+        }
+
+        .btn-search {
+            padding: 12px 16px;
+            background-color: var(--govbr-blue-warm-vivid-70);
+            color: var(--govbr-pure-0);
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .btn-search:hover {
+            background-color: var(--govbr-blue-warm-vivid-80);
+        }
+
+        .btn-search:focus {
+            outline: none;
+            box-shadow: 0 0 0 4px var(--govbr-focus);
+        }
+
+        /* Radio Group */
+        .radio-group {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .radio-option {
+            display: flex;
+            align-items: start;
+            padding: 16px;
+            border: 2px solid var(--govbr-gray-20);
+            border-radius: 4px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .radio-option:hover {
+            border-color: var(--govbr-blue-warm-vivid-70);
+            background-color: var(--govbr-gray-2);
+        }
+
+        .radio-option input[type="radio"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: var(--govbr-blue-warm-vivid-70);
+        }
+
+        .radio-option input[type="radio"]:focus {
+            outline: 4px solid var(--govbr-focus);
+            outline-offset: 2px;
+        }
+
+        .radio-label {
+            margin-left: 16px;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .radio-label-main {
+            color: var(--govbr-gray-80);
+            font-weight: 500;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .radio-description {
+            font-size: 14px;
+            color: #555555;
+        }
+
+        /* Checkbox Group */
+        .checkbox-group {
+            padding:16px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .checkbox-option {
+            display: flex;
+            align-items: start;
+            padding: 16px;
+            border: 2px solid var(--govbr-gray-20);
+            border-radius: 4px;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .checkbox-option:hover {
+            border-color: var(--govbr-blue-warm-vivid-70);
+            background-color: var(--govbr-gray-2);
+        }
+
+        .checkbox-option input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-top: 2px;
+            cursor: pointer;
+            accent-color: var(--govbr-blue-warm-vivid-70);
+        }
+
+        .checkbox-option input[type="checkbox"]:focus {
+            outline: 4px solid var(--govbr-focus);
+            outline-offset: 2px;
+        }
+
+        .checkbox-label {
+            margin-left: 16px;
+            flex: 1;
+            cursor: pointer;
+            color: var(--govbr-gray-80);
+        }
+
+        /* Collapsible Section */
+        .collapsible {
+            border: 1px solid var(--govbr-gray-20);
+            border-radius: 8px;
+            margin-bottom: 24px;
+        }
+
+        .collapsible-summary {
+            cursor: pointer;
+            padding: 16px;
+            background-color: var(--govbr-gray-2);
+            border-radius: 8px;
+            list-style: none;
+            transition: background-color 0.2s;
+        }
+
+        
+        .collapsible-summary i {
+          float:inline-end
+        }
+
+        .collapsible-summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .collapsible-summary:hover {
+            background-color: var(--govbr-blue-warm-vivid-10);
+        }
+
+        .collapsible-summary:focus {
+            outline: 2px solid var(--govbr-focus);
+            outline-offset: 2px;
+        }
+
+        .collapsible-title {
+            color: var(--govbr-blue-warm-vivid-70);
+            font-size: 18px;
+            font-weight: 600;
+            display: inline;
+        }
+
+        .collapsible-subtitle {
+            font-size: 14px;
+            color: var(--govbr-gray-80);
+            margin-left: 8px;
+        }
+
+        .collapsible-content {
+            padding: 16px;
+        }
+
+        /* Form Actions */
+        .form-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding-top: 24px;
+            border-top: 2px solid var(--govbr-gray-20);
+            margin-top: 32px;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: #071D41;
+            color: var(--govbr-pure-0);
+            margin-top: 48px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 32px 16px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            margin-bottom: 24px;
+        }
+
+        @media (max-width: 768px) {
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .footer h3 {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .footer p {
+            font-size: 14px;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        .footer-list {
+            list-style: none;
+        }
+
+        .footer-list li {
+            margin-bottom: 8px;
+        }
+
+        .footer-list a {
+            color: var(--govbr-pure-0);
+            opacity: 0.8;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-list a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .footer-list a:focus {
+            outline: 2px solid var(--govbr-focus);
+            outline-offset: 2px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--govbr-blue-warm-vivid-70);
+            padding-top: 24px;
+            text-align: center;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        .footer-bottom p {
+            margin-top: 8px;
+        }
+
+        /* Screen Reader Only */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+
+        /* Icons (usando símbolos Unicode) */
+        .icon-search::before { content: "🔍"; }
+        .icon-help::before { content: "❓"; }
+        .icon-user::before { content: "👤"; }
+        .icon-logout::before { content: "🚪"; }
+        .icon-alert::before { content: "⚠️"; }
+        .icon-success::before { content: "✓"; }
+    </style>
+</head>
+<body>
+    <!-- Skip Link - WCAG 2.4.1 Bypass Blocks -->
+    <a href="#main-content" class="skip-link">Ir para o conteúdo principal</a>
+
+    <!-- Header -->
+    <header role="banner">
+        <!-- Top Bar -->
+        <div class="header-top">
+            <div class="header-top-content">
+                <a href="https://www.gov.br" target="_blank" rel="noopener noreferrer">
+                    ÓRGÃOS DO GOVERNO
+                </a>
+            </div>
+        </div>
+
+        <!-- Main Header -->
+        <div class="header-main">
+            <div class="header-main-content">
+                <div class="logo-area">
+                    <div class="logo-circle" aria-hidden="true">
+                        GOV
+                    </div>
+                    <div class="system-name">
+                        <div class="system-name-small">Ministério da Fazenda</div>
+                        <div class="system-name-main">SIAFI</div>
+                        <div class="system-name-subtitle">Sistema Integrado de Administração Financeira</div>
+                    </div>
+                </div>
+                
+                <div class="user-area">
+                    <div class="user-info">
+                        <div>
+                            <span class="sr-only">Usuário: </span>
+                            <span class="icon-user" aria-hidden="true"></span>
+                            MARCOS
+                        </div>
+                        <div class="user-cpf">
+                            <span class="sr-only">CPF: </span>
+                            000.000.000-00
+                        </div>
+                    </div>
+                    <button type="button" class="btn-icon" aria-label="Sair do sistema">
+                        <span class="icon-logout" aria-hidden="true"></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="nav-main" aria-label="Menu principal">
+            <div class="nav-main-content">
+                <ul class="nav-list">
+                    <li><a href="#cadastro">Cadastro</a></li>
+                    <li><a href="#portal-siafis">Portal do SIAFIS</a></li>
+                    <li><a href="#configurar-acesso">Configurar Acesso</a></li>
+                    <li><a href="#adicionar-favoritos">Adicionar Favoritos</a></li>
+                    <li><a href="#self-operacional">Self Operacional</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Breadcrumb - WCAG 2.4.8 Location -->
+    <div class="breadcrumb">
+        <div class="breadcrumb-content">
+            <nav aria-label="Navegação estrutural">
+                <ol class="breadcrumb-list">
+                    <li><a href="/">Página Inicial</a></li>
+                    <li aria-hidden="true" class="breadcrumb-separator">/</li>
+                    <li><a href="/documentos">Documentos</a></li>
+                    <li aria-hidden="true" class="breadcrumb-separator">/</li>
+                    <li aria-current="page">Consultar Documento Hábil</li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content">
+        <!-- Success Message - WCAG 3.3.1 Error Identification -->
+        <div id="success-message" class="alert alert-success hidden" role="alert" aria-live="polite">
+            <span class="alert-icon icon-success" aria-hidden="true"></span>
+            <div class="alert-content">
+                <p>Pesquisa realizada com sucesso!</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1 class="page-title">
+                    Consultar Documento Hábil
+                    <span class="badge">CONDH</span>
+                </h1>
+                <p class="page-description">
+                    Use este formulário para localizar e consultar documentos hábeis no sistema SIAFI.
+                </p>
+            </div>
+
+            <!-- Alert - WCAG 3.3.5 Help -->
+            <div class="alert alert-warning" role="alert">
+                <div class="alert-content">
+                    <h2 class="h3">Dica de preenchimento</h2>
+                    <p>Preencha ao menos um campo para realizar a busca. Quanto mais específicos os filtros, mais precisos serão os resultados.</p>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <form id="form-consulta" novalidate>
+                <!-- Section 1: UG Emitente -->
+                <section class="form-section">
+                    <h2 class="section-title">Unidade Gestora Emitente</h2>
+                    <p class="section-description">
+                        Identifique a Unidade Gestora responsável pela emissão do documento.
+                    </p>
+                    
+                    <div class="form-grid form-grid-2">
+                        <div class="form-group">
+                            <label for="ug-emitente" class="form-label">
+                                Código da UG
+                            </label>
+                            <div class="input-wrapper">
+                                <input 
+                                    type="text" 
+                                    id="ug-emitente" 
+                                    name="ug-emitente"
+                                    class="form-control" 
+                                    placeholder="Digite o código (6 dígitos)"
+                                    maxlength="6"
+                                    pattern="[0-9]{6}"
+                                    value="850253"
+                                    aria-describedby="ug-emitente-help"
+                                >
+                                <button type="button" class="btn-search" aria-label="Buscar unidade gestora pelo código">
+                                     <i class="fas fa-search text-down-01" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <p id="ug-emitente-help" class="helper-text">Código numérico de 6 dígitos</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="nome-ug" class="form-label">
+                                Nome da UG
+                            </label>
+                            <input 
+                                type="text" 
+                                id="nome-ug" 
+                                name="nome-ug"
+                                class="form-control" 
+                                placeholder="Nome será preenchido automaticamente"
+                                value="SERPRO - SEDE - BRASILIA"
+                                disabled
+                                aria-describedby="nome-ug-help"
+                            >
+                            <p id="nome-ug-help" class="helper-text">Preenchido automaticamente após buscar o código</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Tipo de Busca -->
+                <section class="form-section">
+                    <h2 class="section-title">Como você deseja buscar?</h2>
+                    <p class="section-description">
+                        Escolha entre buscar um documento específico ou documentos que contenham outro documento.
+                    </p>
+                    
+                    <fieldset>
+                        <legend class="sr-only">Tipo de documento</legend>
+                        <div class="radio-group" role="radiogroup">
+                            <div class="radio-option">
+                                <input 
+                                    type="radio" 
+                                    id="tipo-doc-habil" 
+                                    name="tipo-documento"
+                                    value="documento-habil"
+                                    checked
+                                    aria-describedby="tipo-doc-habil-desc"
+                                >
+                                <label for="tipo-doc-habil" class="radio-label">
+                                    <span class="radio-label-main">Documento Hábil</span>
+                                    <span id="tipo-doc-habil-desc" class="radio-description">
+                                        Buscar um documento hábil específico
+                                    </span>
+                                </label>
+                            </div>
+                            
+                            <div class="radio-option">
+                                <input 
+                                    type="radio" 
+                                    id="tipo-doc-contendo" 
+                                    name="tipo-documento"
+                                    value="documento-contendo"
+                                    aria-describedby="tipo-doc-contendo-desc"
+                                >
+                                <label for="tipo-doc-contendo" class="radio-label">
+                                    <span class="radio-label-main">Documentos que contêm outro documento</span>
+                                    <span id="tipo-doc-contendo-desc" class="radio-description">
+                                        Buscar documentos hábeis que contenham outro documento relacionado
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </fieldset>
+
+                    <div class="form-grid form-grid-4" style="margin-top: 24px;">
+                        <div class="form-group">
+                            <label for="nacionalidade" class="form-label">Nacionalidade</label>
+                            <select id="nacionalidade" name="nacionalidade" class="form-control">
+                                <option value="">Selecione</option>
+                                <option value="Nacional" selected>Nacional</option>
+                                <option value="Internacional">Internacional</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="ano" class="form-label">Ano</label>
+                            <div class="input-wrapper">
+                                <input 
+                                    type="text" 
+                                    id="ano" 
+                                    name="ano"
+                                    class="form-control" 
+                                    placeholder="Ex: 2025"
+                                    maxlength="4"
+                                    pattern="[0-9]{4}"
+                                    value="2025"
+                                    aria-describedby="ano-help"
+                                >
+                                <button type="button" class="btn-search" aria-label="Buscar ano">
+                                     <i class="fas fa-search" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <p id="ano-help" class="helper-text">Ano com 4 dígitos</p>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tipo" class="form-label">Tipo</label>
+                            <div class="input-wrapper">
+                                <input 
+                                    type="text" 
+                                    id="tipo" 
+                                    name="tipo"
+                                    class="form-control" 
+                                    placeholder="Digite o tipo"
+                                >
+                                <button type="button" class="btn-search" aria-label="Buscar tipo de documento">
+                                    <i class="fas fa-search" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="numero" class="form-label">Número</label>
+                            <input 
+                                type="text" 
+                                id="numero" 
+                                name="numero"
+                                class="form-control" 
+                                placeholder="Digite o número"
+                            >
+                        </div>
+                    </div>
+
+                    <fieldset style="margin-top: 24px;">
+                        <legend class="form-label">Opções adicionais de busca</legend>
+                        <div class="checkbox-group">
+                            <div class="checkbox-option">
+                                <input 
+                                    type="checkbox" 
+                                    id="opcao-baixa" 
+                                    name="opcoes"
+                                    value="baixa-patrimonial"
+                                >
+                                <label for="opcao-baixa" class="checkbox-label">
+                                    Incluir documentos com empenho da Comissão de Baixa Patrimonial
+                                </label>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input 
+                                    type="checkbox" 
+                                    id="opcao-compromisso" 
+                                    name="opcoes"
+                                    value="compromisso-pendente"
+                                >
+                                <label for="opcao-compromisso" class="checkbox-label">
+                                    Incluir documentos com Compromissos Pendentes de Homologação
+                                </label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </section>
+
+                <!-- Section 3: Período de Emissão -->
+                <section class="form-section">
+                    <h2 class="section-title">Período de Emissão</h2>
+                    <p class="section-description">
+                        Defina o intervalo de datas para filtrar os documentos pela data de emissão.
+                    </p>
+                    
+                    <div class="form-grid form-grid-2">
+                        <div class="form-group">
+                            <label for="periodo-inicio" class="form-label">Data inicial</label>
+                            <input 
+                                type="date" 
+                                id="periodo-inicio" 
+                                name="periodo-inicio"
+                                class="form-control"
+                                aria-describedby="periodo-help"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="periodo-fim" class="form-label">Data final</label>
+                            <input 
+                                type="date" 
+                                id="periodo-fim" 
+                                name="periodo-fim"
+                                class="form-control"
+                                aria-describedby="periodo-help"
+                            >
+                        </div>
+                    </div>
+                    <p id="periodo-help" class="helper-text">Formato: DD/MM/AAAA</p>
+                </section>
+
+                <!-- Section 4: Situação -->
+                <section class="form-section">
+                    <h2 class="section-title">Situação do Documento</h2>
+                    <p class="section-description">
+                        Filtre os documentos de acordo com sua situação atual no sistema.
+                    </p>
+                    
+                    <fieldset>
+                        <legend class="form-label">Selecione uma ou mais situações</legend>
+                        <div class="checkbox-group">
+                            <div class="checkbox-option">
+                                <input 
+                                    type="checkbox" 
+                                    id="sit-pendente" 
+                                    name="situacao"
+                                    value="pendente-retificacao"
+                                >
+                                <label for="sit-pendente" class="checkbox-label">
+                                    Pendente de Retificação
+                                </label>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input 
+                                    type="checkbox" 
+                                    id="sit-retificado" 
+                                    name="situacao"
+                                    value="retificado"
+                                >
+                                <label for="sit-retificado" class="checkbox-label">
+                                    Retificado
+                                </label>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input 
+                                    type="checkbox" 
+                                    id="sit-anulado" 
+                                    name="situacao"
+                                    value="anulado"
+                                >
+                                <label for="sit-anulado" class="checkbox-label">
+                                    Anulado
+                                </label>
+                            </div>
+                            
+                            <div class="checkbox-option">
+                                <input 
+                                    type="checkbox" 
+                                    id="sit-nao-retificavel" 
+                                    name="situacao"
+                                    value="nao-retificavel"
+                                >
+                                <label for="sit-nao-retificavel" class="checkbox-label">
+                                    Não Retificável
+                                </label>
+                            </div>
+                        </div>
+                    </fieldset>
+                </section>
+
+                <!-- Section 5: Documento Relacionado (Collapsible) -->
+                <details class="collapsible">
+                    <summary class="collapsible-summary">
+                        <h2 class="collapsible-title">Documento Hábil Relacionado</h2>
+                        <span class="collapsible-subtitle">(Opcional - clique para expandir)</span>
+                         <i class="fas fa-angle-down " aria-hidden="true"></i>
+                    </summary>
+                    <div class="collapsible-content">
+                        <p class="section-description">
+                            Use esta seção para buscar por documentos que estão relacionados a outro documento hábil.
+                        </p>
+                        <div class="form-grid form-grid-4">
+                            <div class="form-group">
+                                <label for="doc-rel-ano" class="form-label">Ano</label>
+                                <input 
+                                    type="text" 
+                                    id="doc-rel-ano" 
+                                    name="doc-rel-ano"
+                                    class="form-control" 
+                                    placeholder="Ex: 2025"
+                                    maxlength="4"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="doc-rel-tipo" class="form-label">Tipo</label>
+                                <div class="input-wrapper">
+                                    <input 
+                                        type="text" 
+                                        id="doc-rel-tipo" 
+                                        name="doc-rel-tipo"
+                                        class="form-control" 
+                                        placeholder="Digite o tipo"
+                                    >
+                                    <button type="button" class="btn-search" aria-label="Buscar tipo de documento relacionado">
+                                        <i class="fas fa-search" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="doc-rel-numero" class="form-label">Número</label>
+                                <input 
+                                    type="text" 
+                                    id="doc-rel-numero" 
+                                    name="doc-rel-numero"
+                                    class="form-control" 
+                                    placeholder="Digite o número"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Section 6: Documento de Origem (Collapsible) -->
+                <details class="collapsible">
+                    <summary class="collapsible-summary">
+                        <h2 class="collapsible-title">Documento de Origem</h2>
+                        <span class="collapsible-subtitle">(Opcional - clique para expandir)</span>
+                         <i class="fas fa-angle-down " aria-hidden="true"></i>
+                    </summary>
+                    <div class="collapsible-content">
+                        <p class="section-description">
+                            Identifique o documento que deu origem ao documento hábil que você está buscando.
+                        </p>
+                        <div class="form-grid form-grid-2">
+                            <div class="form-group">
+                                <label for="doc-origem-emitente" class="form-label">Emitente</label>
+                                <div class="input-wrapper">
+                                    <input 
+                                        type="text" 
+                                        id="doc-origem-emitente" 
+                                        name="doc-origem-emitente"
+                                        class="form-control" 
+                                        placeholder="Digite o código do emitente"
+                                    >
+                                    <button type="button" class="btn-search" aria-label="Buscar emitente do documento de origem">
+                                        <i class="fas fa-search" aria-hidden="true"></i>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="doc-origem-numero" class="form-label">Número</label>
+                                <input 
+                                    type="text" 
+                                    id="doc-origem-numero" 
+                                    name="doc-origem-numero"
+                                    class="form-control" 
+                                    placeholder="Digite o número do documento"
+                                >
+                            </div>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Section 7: Filtros Avançados (Collapsible) -->
+                <details class="collapsible">
+                    <summary class="collapsible-summary">
+                        <h2 class="collapsible-title">Filtros Avançados</h2>
+                        <span class="collapsible-subtitle">(Opcional - clique para expandir)</span>
+                         <i class="fas fa-angle-down " aria-hidden="true"></i>
+                    </summary>
+                    <div class="collapsible-content">
+                        <p class="section-description">
+                            Utilize campos adicionais para refinar ainda mais sua busca.
+                        </p>
+                        
+                        <div class="form-grid form-grid-2">
+                            <div class="form-group">
+                                <label for="numero-lista" class="form-label">Número da Lista</label>
+                                <input 
+                                    type="text" 
+                                    id="numero-lista" 
+                                    name="numero-lista"
+                                    class="form-control" 
+                                    placeholder="Digite o número da lista"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="sistema-origem" class="form-label">Sistema de Origem</label>
+                                <select id="sistema-origem" name="sistema-origem" class="form-control">
+                                    <option value="">Selecione o sistema</option>
+                                    <option value="SIAFI">SIAFI</option>
+                                    <option value="SIAFEM">SIAFEM</option>
+                                    <option value="OUTROS">Outros</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-top: 24px;">
+                            <label for="pesquisa-situacao" class="form-label">Situação Específica</label>
+                            <div class="input-wrapper">
+                                <input 
+                                    type="text" 
+                                    id="pesquisa-situacao" 
+                                    name="pesquisa-situacao"
+                                    class="form-control" 
+                                    placeholder="Digite a situação"
+                                    aria-describedby="pesquisa-situacao-help"
+                                >
+                                <button type="button" class="btn-search" aria-label="Buscar situação">
+                                     <i class="fas fa-search" aria-hidden="true"></i>
+                                </button>
+                            </div>
+                            <p id="pesquisa-situacao-help" class="helper-text">Código ou descrição da situação</p>
+                        </div>
+                    </div>
+                </details>
+
+                <!-- Form Actions -->
+                <div class="form-actions">
+                    <div class="p-3">
+                        <button class="br-button primary mr-3" type="button">
+                            Pesquisar
+                        </button>
+                        <button class="br-button secondary mr-3" type="button">
+                            Limpar Formulário
+                        </button>
+                        <button class="br-button" type="button" onclick="window.open('/ajuda', '_blank')">
+                            Ajuda
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" role="contentinfo">
+        <div class="footer-content">
+            <div class="footer-grid">
+                <div>
+                    <h3 class="text-pure-0">SIAFI</h3>
+                    <p  class="text-pure-0">Sistema Integrado de Administração Financeira do Governo Federal</p>
+                </div>
+                <div>
+                    <h3  class="text-pure-0">Links Úteis</h3>
+                    <ul class="footer-list">
+                        <li><a href="#portal">Portal da Transparência</a></li>
+                        <li><a href="#legislacao">Legislação</a></li>
+                        <li><a href="#contato">Fale Conosco</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3  class="text-pure-0">Acessibilidade</h3>
+                    <ul class="footer-list">
+                        <li><a href="#declaracao">Declaração de Acessibilidade</a></li>
+                        <li><a href="#mapa">Mapa do Site</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p  class="text-pure-0">Governo Federal - Ministério da Fazenda</p>
+                <p  class="text-pure-0">Todo o conteúdo deste site está publicado sob a licença Creative Commons Atribuição-SemDerivações 3.0</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Form Handling
+        const form = document.getElementById('form-consulta');
+        const successMessage = document.getElementById('success-message');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Mostrar mensagem de sucesso
+            successMessage.classList.remove('hidden');
+            
+            // Scroll to top para ver a mensagem
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            
+            // Esconder mensagem após 5 segundos
+            setTimeout(function() {
+                successMessage.classList.add('hidden');
+            }, 5000);
+
+            // Aqui você adicionaria a lógica real de envio do formulário
+            console.log('Formulário enviado');
+        });
+
+        // Reset form
+        form.addEventListener('reset', function() {
+            // Manter valores padrão
+            setTimeout(function() {
+                document.getElementById('ug-emitente').value = '850253';
+                document.getElementById('nome-ug').value = 'SERPRO - SEDE - BRASILIA';
+                document.getElementById('nacionalidade').value = 'Nacional';
+                document.getElementById('ano').value = '2025';
+                document.getElementById('tipo-doc-habil').checked = true;
+            }, 0);
+        });
+
+        // Validação customizada para campos numéricos
+        const numericInputs = document.querySelectorAll('input[pattern]');
+        numericInputs.forEach(function(input) {
+            input.addEventListener('invalid', function(event) {
+                event.preventDefault();
+                this.classList.add('error');
+                
+                // Criar mensagem de erro se não existir
+                let errorMsg = this.parentElement.querySelector('.error-text');
+                if (!errorMsg) {
+                    errorMsg = document.createElement('p');
+                    errorMsg.className = 'error-text';
+                    errorMsg.id = this.id + '-error';
+                    errorMsg.role = 'alert';
+                    
+                    if (this.parentElement.classList.contains('input-wrapper')) {
+                        this.parentElement.parentElement.appendChild(errorMsg);
+                    } else {
+                        this.parentElement.appendChild(errorMsg);
+                    }
+                }
+                
+                if (this.validity.patternMismatch) {
+                    errorMsg.innerHTML = '<span aria-hidden="true">⚠</span> Por favor, insira apenas números';
+                } else if (this.validity.valueMissing) {
+                    errorMsg.innerHTML = '<span aria-hidden="true">⚠</span> Este campo é obrigatório';
+                }
+                
+                this.setAttribute('aria-describedby', errorMsg.id);
+            });
+            
+            input.addEventListener('input', function() {
+                this.classList.remove('error');
+                const errorMsg = this.parentElement.querySelector('.error-text') || 
+                                this.parentElement.parentElement.querySelector('.error-text');
+                if (errorMsg) {
+                    errorMsg.remove();
+                }
+            });
+        });
+
+        // Anunciar mudanças para leitores de tela
+        const detailsElements = document.querySelectorAll('details');
+        detailsElements.forEach(function(details) {
+            details.addEventListener('toggle', function() {
+                const summary = this.querySelector('summary');
+                const iconClassName = this.open ? '.fa-angle-down' : '.fa-angle-up';
+                const iconElement = this.querySelector('.fa-angle-down');
+               
+                if (this.open) {
+                    iconElement.classList.remove('fa-angle-down');
+                    iconElement.classList.add('fa-angle-up');
+                    summary.setAttribute('aria-expanded', 'true');
+                } else {
+                     iconElement.classList.remove('fa-angle-up');
+                     iconElement.classList.add('fa-angle-down');
+                    summary.setAttribute('aria-expanded', 'false');
+                }
+                
+            });
+        });
+
+        // Inicializar aria-expanded nos details
+        detailsElements.forEach(function(details) {
+            const summary = details.querySelector('summary');
+            summary.setAttribute('aria-expanded', details.open ? 'true' : 'false');
+        });
+    </script>
+</body>
+</html>
